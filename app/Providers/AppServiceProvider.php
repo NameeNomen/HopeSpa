@@ -12,8 +12,8 @@ class AppServiceProvider extends ServiceProvider
         config(['app.timezone' => 'Asia/Jakarta']);
         date_default_timezone_set('Asia/Jakarta');
 
-        // di belakang tunnel / proxy HTTPS
-        if (request()->header('x-forwarded-proto') === 'https') {
+        // Di belakang tunnel / proxy HTTPS atau saat production
+        if (request()->header('x-forwarded-proto') === 'https' || $this->app->environment('production')) {
             URL::forceScheme('https');
         }
     }
